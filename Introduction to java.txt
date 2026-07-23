@@ -1,0 +1,163 @@
+Day 1 – Introduction to Java
+Topics Covered
+What is Java?
+History of Java
+Features of Java
+Java Architecture (JVM, JRE, JDK)
+First Java Program (Hello World)
+Program Explanation
+1. What is Java?
+
+Java is a high-level, object-oriented, platform-independent programming language developed by Sun Microsystems (now owned by Oracle).
+
+Java follows the principle:
+
+"Write Once, Run Anywhere (WORA)"
+
+This means a Java program compiled on one operating system can run on any other operating system that has a Java Virtual Machine (JVM).
+
+Applications of Java
+Desktop Applications
+Web Applications
+Mobile Applications (Android)
+Enterprise Applications
+Banking Systems
+Cloud Applications
+Big Data
+IoT
+2. History of Java
+1991 – Java project started by James Gosling and his team at Sun Microsystems.
+Initially called Oak because of an oak tree outside James Gosling's office.
+Since "Oak" was already trademarked, the language was renamed Java.
+The name "Java" was inspired by Java coffee.
+1995 – Java was officially released.
+2010 – Oracle Corporation acquired Sun Microsystems and became the owner of Java.
+Father of Java
+
+James Gosling
+
+3. Features of Java
+1. Simple
+
+Easy syntax and easier than C++.
+
+2. Object-Oriented
+
+Everything is based on objects and classes.
+
+3. Platform Independent
+
+Runs on Windows, Linux, and macOS without changing the code.
+
+4. Portable
+
+Java bytecode can run on any machine with a JVM.
+
+5. Secure
+
+Provides strong security with bytecode verification and no direct memory access.
+
+6. Robust
+
+Strong memory management and exception handling.
+
+7. Multithreaded
+
+Can execute multiple tasks simultaneously.
+
+8. High Performance
+
+Uses the Just-In-Time (JIT) compiler to improve execution speed.
+
+9. Distributed
+
+Supports network programming and distributed computing.
+
+10. Dynamic
+
+Can load classes during runtime.
+
+4. Java Architecture
+Java Source Code (.java)
+          │
+          ▼
+Java Compiler (javac)
+          │
+          ▼
+Bytecode (.class)
+          │
+          ▼
+JVM (Java Virtual Machine)
+          │
+          ▼
+Program Output
+JDK (Java Development Kit)
+Used to develop Java programs.
+Contains JRE + Compiler + Development Tools.
+JRE (Java Runtime Environment)
+Used to run Java programs.
+Contains JVM + Libraries.
+JVM (Java Virtual Machine)
+Executes Java bytecode.
+Makes Java platform independent.
+5. Hello World Program
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+Output
+Hello, World!
+6. Program Explanation
+public class HelloWorld
+Defines a class named HelloWorld.
+The file name must be HelloWorld.java.
+public static void main(String[] args)
+Main method where program execution begins.
+public → Accessible from anywhere.
+static → Called without creating an object.
+void → Returns no value.
+String[] args → Stores command-line arguments.
+System.out.println("Hello, World!");
+Prints text to the console.
+println() prints the text and moves the cursor to the next line.
+Interview Questions
+1. Who developed Java?
+
+Answer: James Gosling.
+
+2. Which company developed Java?
+
+Answer: Sun Microsystems.
+
+3. Who owns Java now?
+
+Answer: Oracle Corporation.
+
+4. What was Java's original name?
+
+Answer: Oak.
+
+5. What is the slogan of Java?
+
+Answer: Write Once, Run Anywhere (WORA).
+
+6. What is JVM?
+
+Answer: Java Virtual Machine.
+
+7. What is JRE?
+
+Answer: Java Runtime Environment.
+
+8. What is JDK?
+
+Answer: Java Development Kit.
+
+9. Which method starts a Java program?
+
+Answer: public static void main(String[] args).
+
+10. What is the extension of a Java source file?
+
+Answer: .java
