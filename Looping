@@ -1,0 +1,179 @@
+Looping Statements in Java
+What is a Loop?
+Definition
+
+A loop is a control statement that is used to execute a block of code repeatedly until a given condition becomes false.
+
+Why do we use loops?
+
+Without loops, if you want to print "Hello" 10 times, you would write:
+
+System.out.println("Hello");
+System.out.println("Hello");
+System.out.println("Hello");
+...
+
+Using a loop, you can write:
+
+for(int i = 1; i <= 10; i++) {
+    System.out.println("Hello");
+}
+
+This is easier, shorter, and avoids repetition.
+
+Types of Loops in Java
+
+There are three types of loops in Java:
+
+for Loop
+while Loop
+do-while Loop
+1. for Loop
+Definition
+
+The for loop is used when we know how many times the loop should execute.
+
+Syntax
+for(initialization; condition; increment/decrement)
+{
+    // statements
+}
+Parts of a for Loop
+for(int i = 1; i <= 5; i++)
+Initialization: int i = 1 → Starts the loop.
+Condition: i <= 5 → Checks whether the loop should continue.
+Increment: i++ → Increases the value after each iteration.
+Example 1: Print Numbers 1 to 5
+public class ForLoop {
+    public static void main(String[] args) {
+
+        for(int i = 1; i <= 5; i++) {
+            System.out.println(i);
+        }
+
+    }
+}
+
+Output
+
+1
+2
+3
+4
+5
+Example 2: Print Even Numbers
+public class EvenNumbers {
+    public static void main(String[] args) {
+
+        for(int i = 2; i <= 10; i += 2) {
+            System.out.println(i);
+        }
+
+    }
+}
+
+Output
+
+2
+4
+6
+8
+10
+2. while Loop
+Definition
+
+The while loop executes the block of code as long as the condition is true.
+
+Syntax
+while(condition)
+{
+    // statements
+}
+Example
+public class WhileLoop {
+    public static void main(String[] args) {
+
+        int i = 1;
+
+        while(i <= 5) {
+            System.out.println(i);
+            i++;
+        }
+
+    }
+}
+
+Output
+
+1
+2
+3
+4
+5
+How it Works
+i = 1
+Check i <= 5
+Print i
+Increment i
+Repeat until the condition becomes false.
+3. do-while Loop
+Definition
+
+The do-while loop executes the code at least once, even if the condition is false.
+
+Syntax
+do
+{
+    // statements
+}
+while(condition);
+Example
+public class DoWhileLoop {
+    public static void main(String[] args) {
+
+        int i = 1;
+
+        do {
+            System.out.println(i);
+            i++;
+        } while(i <= 5);
+
+    }
+}
+
+Output
+
+1
+2
+3
+4
+5
+Example Showing the Difference
+while Loop
+int i = 6;
+
+while(i <= 5) {
+    System.out.println(i);
+}
+
+Output
+
+No Output
+do-while Loop
+int i = 6;
+
+do {
+    System.out.println(i);
+} while(i <= 5);
+
+Output
+
+6
+
+Reason: The do block executes once before checking the condition.
+
+Comparison of Loops
+Feature	for Loop	while Loop	do-while Loop
+Condition Checked	Before execution	Before execution	After execution
+Executes at least once	No	No	Yes
+Best Used When	Number of iterations is known	Number of iterations is unknown	Code must execute at least once
