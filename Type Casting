@@ -1,0 +1,146 @@
+Type Casting in Java
+Definition
+
+Type casting is the process of converting one data type into another data type.
+
+It is used when we need to store a value of one data type into another data type.
+
+Types of Type Casting
+
+There are two types of type casting:
+
+Implicit Type Casting (Widening)
+Explicit Type Casting (Narrowing)
+1. Implicit Type Casting (Widening)
+Definition
+
+Implicit type casting is performed automatically by the Java compiler when converting a smaller data type into a larger data type.
+
+Order of Widening
+byte → short → int → long → float → double
+Syntax
+largerDataType variable = smallerDataTypeValue;
+Example 1
+public class ImplicitCasting {
+    public static void main(String[] args) {
+
+        int number = 100;
+        double value = number;
+
+        System.out.println("Integer Value : " + number);
+        System.out.println("Double Value  : " + value);
+
+    }
+}
+Output
+Integer Value : 100
+Double Value  : 100.0
+Explanation
+int is automatically converted into double.
+No data is lost.
+No cast operator is required.
+Example 2
+public class WideningExample {
+    public static void main(String[] args) {
+
+        char ch = 'A';
+        int ascii = ch;
+
+        System.out.println(ch);
+        System.out.println(ascii);
+
+    }
+}
+Output
+A
+65
+2. Explicit Type Casting (Narrowing)
+Definition
+
+Explicit type casting is performed manually by the programmer when converting a larger data type into a smaller data type.
+
+Syntax
+smallerDataType variable = (smallerDataType) largerDataTypeValue;
+Example 1
+public class ExplicitCasting {
+    public static void main(String[] args) {
+
+        double value = 25.75;
+        int number = (int) value;
+
+        System.out.println("Double Value : " + value);
+        System.out.println("Integer Value: " + number);
+
+    }
+}
+Output
+Double Value : 25.75
+Integer Value: 25
+Explanation
+Decimal part (.75) is removed.
+Data loss may occur.
+Example 2
+public class NarrowingExample {
+    public static void main(String[] args) {
+
+        int number = 130;
+        byte value = (byte) number;
+
+        System.out.println(value);
+
+    }
+}
+Output
+-126
+Explanation
+
+Since the byte range is -128 to 127, storing 130 causes overflow, resulting in -126.
+
+Difference Between Widening and Narrowing
+Widening (Implicit)	Narrowing (Explicit)
+Automatic conversion	Manual conversion
+Smaller → Larger data type	Larger → Smaller data type
+No cast operator required	Cast operator required
+No data loss	Data loss may occur
+Safe conversion	May cause overflow or precision loss
+Data Type Conversion Chart
+byte
+  ↓
+short
+  ↓
+int
+  ↓
+long
+  ↓
+float
+  ↓
+double
+Upward conversion → Widening (Automatic)
+Downward conversion → Narrowing (Manual)
+Real-Life Example
+
+Suppose you have:
+
+A small bottle (100 ml) and a large bottle (500 ml).
+Pouring water from the small bottle to the large bottle is easy (Widening).
+Pouring water from the large bottle to the small bottle may spill water (Narrowing).
+Viva / Exam Questions
+What is type casting?
+What are the two types of type casting?
+What is implicit (widening) type casting?
+What is explicit (narrowing) type casting?
+Why is explicit casting required?
+What is the output of the following program?
+double d = 12.9;
+int i = (int)d;
+System.out.println(i);
+
+Answer:
+
+12
+What is the difference between widening and narrowing type casting?
+Summary
+Type Casting: Converting one data type to another.
+Implicit (Widening): Automatic conversion from a smaller type to a larger type.
+Explicit (Narrowing): Manual conversion from a larger type to a smaller type using the cast operator (type).
+Explicit casting may result in loss of data or overflow.
