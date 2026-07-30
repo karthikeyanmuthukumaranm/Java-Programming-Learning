@@ -1,0 +1,136 @@
+Break, Continue and Return in Java
+
+These are jump statements in Java. They are used to change the normal flow of program execution.
+
+1. break Statement
+Definition
+
+The break statement is used to terminate (exit) a loop or switch statement immediately.
+
+Syntax
+break;
+Flow
+
+When break is executed:
+
+The loop stops immediately.
+Control moves to the first statement after the loop.
+Example 1: break in a for Loop
+public class BreakExample {
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 10; i++) {
+
+            if (i == 5) {
+                break;
+            }
+
+            System.out.println(i);
+        }
+    }
+}
+Output
+1
+2
+3
+4
+Explanation
+The loop starts from 1.
+When i becomes 5, the break statement terminates the loop.
+Therefore, only 1 to 4 are printed.
+Example 2: break in a switch
+int day = 2;
+
+switch(day){
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    default:
+        System.out.println("Invalid");
+}
+Output
+Tuesday
+2. continue Statement
+Definition
+
+The continue statement is used to skip the current iteration of a loop and continue with the next iteration.
+
+Syntax
+continue;
+Example
+public class ContinueExample {
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 5; i++) {
+
+            if (i == 3) {
+                continue;
+            }
+
+            System.out.println(i);
+        }
+    }
+}
+Output
+1
+2
+4
+5
+Explanation
+The loop runs from 1 to 5.
+When i is 3, continue skips printing 3.
+The loop continues with 4 and 5.
+3. return Statement
+Definition
+
+The return statement is used to exit a method and optionally return a value to the caller.
+
+Syntax
+return value;
+
+or
+
+return;
+Example 1: Returning a Value
+public class ReturnExample {
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+
+        int sum = add(10, 20);
+        System.out.println("Sum = " + sum);
+
+    }
+}
+Output
+Sum = 30
+Explanation
+The add() method calculates a + b.
+return sends the result back to main().
+The returned value is stored in sum.
+Example 2: return Without a Value
+public class ReturnDemo {
+
+    static void message() {
+        System.out.println("Welcome");
+
+        return;
+    }
+
+    public static void main(String[] args) {
+        message();
+    }
+}
+Output
+Welcome
+Difference Between break, continue, and return
+Statement	Purpose	Used In	Effect
+break	Terminates the loop or switch	Loops, switch	Exits immediately
+continue	Skips the current iteration	Loops	Continues with the next iteration
+return	Exits a method and optionally returns a value	Methods	Ends the method execution
