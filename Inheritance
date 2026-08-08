@@ -1,0 +1,520 @@
+What is Inheritance?
+Definition
+
+Inheritance is one of the four pillars of Object-Oriented Programming (OOP).
+
+Inheritance is the process in which one class (Child Class) acquires the properties (variables) and behaviors (methods) of another class (Parent Class).
+
+The child class can use all the accessible members of the parent class without rewriting the code.
+
+Simple Definition:
+Inheritance is the mechanism by which one class inherits the variables and methods of another class using the extends keyword.
+
+Why Do We Need Inheritance?
+
+Imagine a college has 500 students.
+
+Every student has:
+
+Name
+Age
+Address
+Phone Number
+
+If you create separate classes for:
+
+Engineering Student
+Medical Student
+Arts Student
+
+Without inheritance, you'll have to write the same variables repeatedly.
+
+Without Inheritance
+EngineeringStudent
+-------------------
+name
+age
+address
+phone
+
+MedicalStudent
+-------------------
+name
+age
+address
+phone
+
+ArtsStudent
+-------------------
+name
+age
+address
+phone
+
+This creates duplicate code.
+
+With Inheritance
+Student
+------------------
+name
+age
+address
+phone
+
+        ▲
+        │
+----------------------------
+│            │             │
+Engineering  Medical      Arts
+Student      Student      Student
+
+Now the common properties are written only once in the Student class.
+
+This is called Code Reusability.
+
+Real-Life Example
+Family
+Father
+-------
+House
+Car
+Land
+
+        │
+        ▼
+
+Son
+
+The son inherits:
+
+House
+Car
+Land
+
+Similarly,
+
+Parent Class
+------------------
+Variables
+Methods
+
+        │
+        ▼
+
+Child Class
+
+The child class inherits:
+
+Variables
+Methods
+Important Terms
+Parent Class
+
+Also called:
+
+Super Class
+Base Class
+
+It contains common variables and methods.
+
+Example:
+
+class Animal
+{
+}
+Child Class
+
+Also called:
+
+Derived Class
+Sub Class
+
+It inherits from the parent class.
+
+Example:
+
+class Dog extends Animal
+{
+}
+Syntax
+class ParentClass
+{
+
+}
+
+class ChildClass extends ParentClass
+{
+
+}
+Explanation
+extends
+
+means
+
+inherits from
+
+Example 1
+class Animal
+{
+    void eat()
+    {
+        System.out.println("Animal is Eating");
+    }
+}
+
+class Dog extends Animal
+{
+    void bark()
+    {
+        System.out.println("Dog is Barking");
+    }
+}
+
+public class Demo
+{
+    public static void main(String args[])
+    {
+        Dog d = new Dog();
+
+        d.eat();
+
+        d.bark();
+    }
+}
+Output
+Animal is Eating
+Dog is Barking
+Step-by-Step Explanation
+Step 1
+class Animal
+
+Parent Class
+
+Contains
+
+eat()
+Step 2
+class Dog extends Animal
+
+Dog becomes the Child Class.
+
+Now Dog automatically gets
+
+eat()
+
+without writing it again.
+
+Step 3
+
+Dog also has
+
+bark()
+
+its own method.
+
+Step 4
+Dog d = new Dog();
+
+Creates an object.
+
+Step 5
+d.eat();
+
+Java first checks
+
+Dog class
+
+↓
+
+Not found
+
+↓
+
+Checks Parent class
+
+↓
+
+Found
+
+↓
+
+Executes
+
+Animal is Eating
+Step 6
+d.bark();
+
+Dog class itself contains
+
+bark()
+
+So it executes
+
+Dog is Barking
+Memory Diagram
+Parent Class
+
+Animal
+
+-----------------
+
+eat()
+
+      ▲
+      │
+
+Dog
+
+-----------------
+
+bark()
+
+      ▲
+      │
+
+Object
+
+Dog d = new Dog();
+
+Object
+
+Dog d
+
+↓
+
+Can Access
+
+eat()
+
+bark()
+Why is Code Reusability Important?
+
+Suppose
+
+eat()
+
+contains
+
+100 lines of code.
+
+Without inheritance,
+
+you must write those 100 lines again in:
+
+Dog
+Cat
+Lion
+Tiger
+
+With inheritance,
+
+write once
+
+↓
+
+Reuse everywhere.
+
+Example 2
+class Person
+{
+    void walk()
+    {
+        System.out.println("Walking");
+    }
+}
+
+class Student extends Person
+{
+    void study()
+    {
+        System.out.println("Studying");
+    }
+}
+
+public class Demo
+{
+    public static void main(String args[])
+    {
+        Student s = new Student();
+
+        s.walk();
+
+        s.study();
+    }
+}
+Output
+Walking
+Studying
+Types of Inheritance
+1. Single Inheritance
+
+One Parent
+
+↓
+
+One Child
+
+Animal
+   │
+   ▼
+Dog
+2. Multilevel Inheritance
+Animal
+
+↓
+
+Dog
+
+↓
+
+Puppy
+
+The Puppy class inherits
+
+Dog
+
+Dog inherits
+
+Animal
+
+3. Hierarchical Inheritance
+          Animal
+         /      \
+      Dog       Cat
+
+Both Dog and Cat inherit from Animal.
+
+4. Multiple Inheritance
+Teacher      Father
+      \      /
+       \    /
+       Student
+
+Not supported using classes.
+
+Supported using Interfaces.
+
+5. Hybrid Inheritance
+
+Combination of multiple inheritance types.
+
+Also not supported using classes.
+
+Advantages
+Code Reusability
+Less Coding
+Easy Maintenance
+Faster Development
+Supports Method Overriding
+Better Code Organization
+Disadvantages
+Tight coupling between parent and child classes.
+Changes in the parent class may affect child classes.
+Improper inheritance design can make code harder to maintain.
+Real-Time Examples
+Animal
+Animal
+
+↓
+
+Dog
+
+↓
+
+Puppy
+Vehicle
+Vehicle
+
+↓
+
+Car
+
+↓
+
+Electric Car
+Employee
+Employee
+
+↓
+
+Manager
+
+↓
+
+Project Manager
+Bank
+Account
+
+↓
+
+Savings Account
+
+↓
+
+Student Savings Account
+Parent Class vs Child Class
+Parent Class	Child Class
+Superclass	Subclass
+Gives properties	Receives properties
+General class	Specialized class
+Base class	Derived class
+Viva Questions
+What is Inheritance?
+
+Inheritance is the process by which one class acquires the properties and methods of another class.
+
+Which keyword is used?
+extends
+Why is Inheritance used?
+
+For
+
+Code Reusability
+Easy Maintenance
+Reducing Duplicate Code
+Which inheritance types are supported in Java?
+
+✅ Single
+
+✅ Multilevel
+
+✅ Hierarchical
+
+Which are NOT supported using classes?
+
+❌ Multiple
+
+❌ Hybrid
+
+Easy Trick for Students
+
+Think of a family tree:
+
+Grandfather
+
+↓
+
+Father
+
+↓
+
+Son
+
+The son inherits the father's traits, and the father inherits the grandfather's traits.
+
+Similarly, in Java:
+
+Animal
+
+↓
+
+Dog
+
+↓
+
+Puppy
+Dog inherits from Animal.
+Puppy inherits from Dog.
+Therefore, Puppy can use methods from both Dog and Animal.
+
+This is the essence of Inheritance: reuse existing code by creating a new class from an existing class.
