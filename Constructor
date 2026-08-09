@@ -1,0 +1,30 @@
+Constructor in Java
+What is a Constructor?
+Definition
+A Constructor is a special method that is automatically called when an object is created.
+It is mainly used to initialize (assign values to) the instance variables of an object.
+Simple Definition:
+A constructor is a special method that is automatically executed when an object is created.
+Why Do We Need a Constructor?
+Without a constructor, we assign values like this:
+Student s1 = new Student();
+
+s1.name = "Arun";
+s1.age = 18;
+With a constructor:
+Student s1 = new Student("Arun", 18);
+The constructor automatically initializes the object.
+Characteristics of a Constructor
+Constructor name must be the same as the class name.
+It does not have a return type, not even void.
+It is automatically called when an object is created.
+Used to initialize object data.
+Constructors can be overloaded.
+Syntax
+class ClassName {
+
+    ClassName() {
+        // Constructor body
+    }
+
+}
