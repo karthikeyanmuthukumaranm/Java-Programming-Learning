@@ -1,0 +1,462 @@
+Polymorphism in Java
+What is Polymorphism?
+Definition
+
+The word Polymorphism comes from two Greek words:
+
+Poly = Many
+Morphism = Forms
+
+So,
+
+Polymorphism means "Many Forms."
+
+In Java, Polymorphism allows the same method name to perform different tasks depending on the parameters or the object.
+
+Why Do We Need Polymorphism?
+
+Without polymorphism:
+
+addTwoNumbers();
+addThreeNumbers();
+addFourNumbers();
+
+We need different method names.
+
+With polymorphism:
+
+add(10,20);
+
+add(10,20,30);
+
+add(10.5,20.5);
+
+The method name remains the same (add()), but it performs different operations based on the arguments.
+
+This makes the code:
+
+Easy to understand
+Easy to maintain
+Reusable
+Real-Life Example
+Human
+
+One person can have many roles.
+
+Person
+
+↓
+
+Teacher (School)
+
+↓
+
+Father (Home)
+
+↓
+
+Customer (Shop)
+
+↓
+
+Friend (Friends)
+
+One person
+
+↓
+
+Many Forms
+
+↓
+
+Polymorphism
+
+Another Real-Time Example
+Mobile Phone
+
+Same mobile phone
+
+↓
+
+Call
+
+↓
+
+Camera
+
+↓
+
+Internet
+
+↓
+
+Games
+
+Same object
+
+↓
+
+Different behaviors
+
+Types of Polymorphism
+
+Java supports two types of polymorphism.
+
+Polymorphism
+
+│
+
+├── Compile-Time Polymorphism
+
+│      (Method Overloading)
+
+│
+
+└── Run-Time Polymorphism
+
+       (Method Overriding)
+1. Compile-Time Polymorphism
+
+Also called
+
+Static Polymorphism
+Method Overloading
+
+The compiler decides which method to call.
+
+Method Overloading
+Definition
+
+Method Overloading means
+
+Creating multiple methods with the same name but different parameters.
+
+Rules
+
+Method name
+
+✔ Same
+
+Parameters
+
+✔ Different
+
+Return type
+
+Can be same or different
+
+Syntax
+class ClassName {
+
+    void methodName() {
+
+    }
+
+    void methodName(int a) {
+
+    }
+
+    void methodName(int a, int b) {
+
+    }
+
+}
+Example 1
+public class Addition {
+
+    void add(int a, int b) {
+
+        System.out.println(a + b);
+
+    }
+
+    void add(int a, int b, int c) {
+
+        System.out.println(a + b + c);
+
+    }
+
+    public static void main(String args[]) {
+
+        Addition obj = new Addition();
+
+        obj.add(10,20);
+
+        obj.add(10,20,30);
+
+    }
+
+}
+Output
+30
+
+60
+Explanation
+
+First
+
+obj.add(10,20);
+
+Calls
+
+add(int,int)
+
+Second
+
+obj.add(10,20,30);
+
+Calls
+
+add(int,int,int)
+Example 2
+public class Display {
+
+    void show(String name) {
+
+        System.out.println(name);
+
+    }
+
+    void show(int age) {
+
+        System.out.println(age);
+
+    }
+
+    public static void main(String args[]) {
+
+        Display d = new Display();
+
+        d.show("Arun");
+
+        d.show(20);
+
+    }
+
+}
+Output
+Arun
+
+20
+2. Run-Time Polymorphism
+
+Also called
+
+Dynamic Polymorphism
+Method Overriding
+
+The decision about which method to execute is made at runtime.
+
+Method Overriding
+Definition
+
+Method Overriding means
+
+The child class provides its own implementation of a method that already exists in the parent class.
+
+The method name, parameters, and return type must be the same.
+
+Syntax
+class Parent {
+
+    void display() {
+
+    }
+
+}
+
+class Child extends Parent {
+
+    void display() {
+
+    }
+
+}
+Example
+class Animal {
+
+    void sound() {
+
+        System.out.println("Animal makes sound");
+
+    }
+
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+
+        System.out.println("Dog Barks");
+
+    }
+
+}
+
+public class Demo {
+
+    public static void main(String args[]) {
+
+        Dog d = new Dog();
+
+        d.sound();
+
+    }
+
+}
+Output
+Dog Barks
+Explanation
+
+The parent class has
+
+sound()
+
+The child class also has
+
+sound()
+
+When
+
+d.sound();
+
+is called,
+
+Java executes the child class method because it overrides the parent method.
+
+Real-Time Example
+Bank
+
+Parent Class
+
+Account
+
+↓
+
+Interest()
+
+Child Classes
+
+Savings Account
+
+↓
+
+Interest = 7%
+Current Account
+
+↓
+
+Interest = 5%
+
+Same method
+
+↓
+
+Different implementation
+
+↓
+
+Polymorphism
+
+Memory Representation
+Animal
+
+↓
+
+sound()
+
+        ▲
+
+        │
+
+Dog
+
+↓
+
+sound()
+
+Object
+
+Dog d = new Dog();
+
+Calls
+
+Dog sound()
+
+instead of
+
+Animal sound()
+Method Overloading vs Method Overriding
+Method Overloading	Method Overriding
+Same class	Parent and Child class
+Same method name	Same method name
+Different parameters	Same parameters
+Compile Time	Run Time
+Inheritance not required	Inheritance required
+Advantages of Polymorphism
+Code reusability
+Easy maintenance
+Flexibility
+Reduces duplicate code
+Improves readability
+Real-Life Examples
+Example	Polymorphism
+Person	Teacher, Father, Friend
+Mobile Phone	Camera, Call, Internet
+Employee	Manager, Developer, Trainer
+Bank	Different interest calculations
+Viva Questions
+What is Polymorphism?
+
+Polymorphism means Many Forms.
+
+What are the two types?
+Compile-Time Polymorphism
+Run-Time Polymorphism
+What is Method Overloading?
+
+Same method name with different parameters.
+
+What is Method Overriding?
+
+A child class provides a new implementation of a parent class method with the same signature.
+
+Which keyword is used to indicate overriding?
+@Override
+
+(Note: @Override is optional but recommended because it lets the compiler verify that you are actually overriding a method.)
+
+Does Method Overloading require Inheritance?
+
+❌ No
+
+Does Method Overriding require Inheritance?
+
+✅ Yes
+
+Summary
+Topic	Method Overloading	Method Overriding
+Also Called	Compile-Time Polymorphism	Run-Time Polymorphism
+Inheritance Required	❌ No	✅ Yes
+Method Name	Same	Same
+Parameters	Different	Same
+Return Type	May vary	Same or covariant
+Decision Taken	Compile Time	Run Time
+Easy Way to Explain to Students
+
+Imagine the print() button on a printer.
+
+You print a PDF.
+You print an Image.
+You print a Word Document.
+
+The button is the same (print()), but it handles different types of input.
+
+Similarly, in Java:
+
+add(10, 20);
+add(10, 20, 30);
+add(10.5, 20.5);
+
+The method name is the same, but Java performs different actions depending on the parameters. This is Polymorphism.
