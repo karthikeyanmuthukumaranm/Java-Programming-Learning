@@ -1,0 +1,97 @@
+Exception vs Error in Java
+Both Exception and Error represent problems that occur in a Java program, but they are different.
+What is an Exception?
+An Exception is a problem that occurs during program execution and can often be handled by the programmer.
+Example: Division by zero
+int a = 10;
+int b = 0;
+
+System.out.println(a / b);
+This causes:
+ArithmeticException
+We can handle it:
+try {
+    int result = 10 / 0;
+}
+catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
+Output:
+Cannot divide by zero
+So:
+Exception = A problem that the program can often anticipate and handle.
+What is an Error?
+An Error represents a serious problem, usually related to the JVM or system resources.
+Normally, applications should not try to recover from Errors.
+Examples:
+OutOfMemoryError
+StackOverflowError
+Example: StackOverflowError
+public class Demo {
+
+    static void display() {
+        display();
+    }
+
+    public static void main(String[] args) {
+        display();
+    }
+}
+Here:
+display();
+keeps calling itself:
+display()
+   ↓
+display()
+   ↓
+display()
+   ↓
+display()
+   ↓
+...
+Eventually, the call stack runs out of space.
+Java throws:
+StackOverflowError
+Exception vs Error
+Exception
+Error
+Usually a recoverable/application-level problem
+Serious JVM/system-level problem
+Often can be handled
+Generally should not be handled
+Application can often continue
+Application may not be able to continue safely
+Subclass of Exception
+Subclass of Error
+ArithmeticException
+StackOverflowError
+IOException
+OutOfMemoryError
+NullPointerException
+NoClassDefFoundError
+Hierarchy
+Both come under Throwable:
+                  Throwable
+                 /         \
+                /           \
+         Exception          Error
+             |                |
+   ArithmeticException   StackOverflowError
+   NullPointerException  OutOfMemoryError
+Easy classroom explanation
+Tell students:
+Exception = A problem we can usually handle.
+Error = A serious problem we generally cannot reasonably recover from in normal application code.
+For example:
+Wrong user input
+       ↓
+   Exception
+       ↓
+We can handle it ✅
+Whereas:
+JVM runs out of memory
+       ↓
+      Error
+       ↓
+Serious system/JVM problem ❌
+One important correction for teaching: Errors can technically be caught in Java because Error is a Throwable, but normal programs generally should not catch them.
