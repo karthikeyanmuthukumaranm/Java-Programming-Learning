@@ -1,0 +1,211 @@
+There are two main ways to create a thread in Java:
+
+1. Using extends Thread
+class MyThread extends Thread {
+
+    public void run() {
+        System.out.println("Thread is running");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        MyThread t = new MyThread();
+
+        t.start();
+    }
+}
+What does extends Thread mean?
+class MyThread extends Thread
+
+It means:
+
+MyThread inherits the properties and methods of the Thread class.
+
+        Thread
+          ↑
+       extends
+          |
+       MyThread
+
+The Thread class provides methods such as:
+
+start()
+sleep()
+join()
+getName()
+setName()
+
+So after extending Thread, we can create an object and use:
+
+t.start();
+2. Using implements Runnable
+
+Now this is where implements comes in Multithreading.
+
+class MyThread implements Runnable {
+
+    public void run() {
+        System.out.println("Thread is running");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        MyThread obj = new MyThread();
+
+        Thread t = new Thread(obj);
+
+        t.start();
+    }
+}
+What does implements Runnable mean?
+class MyThread implements Runnable
+
+It means:
+
+The MyThread class agrees to provide the run() method required by the Runnable interface.
+
+Runnable is an interface.
+
+It contains the method:
+
+public abstract void run();
+
+Therefore, when we write:
+
+implements Runnable
+
+we must provide:
+
+public void run() {
+    // Thread task
+}
+Flow of Runnable
+MyThread implements Runnable
+            ↓
+      Provides run()
+            ↓
+Create MyThread object
+            ↓
+MyThread obj = new MyThread()
+            ↓
+Create Thread object
+            ↓
+Thread t = new Thread(obj)
+            ↓
+t.start()
+            ↓
+run() executes
+extends Thread vs implements Runnable
+extends Thread	implements Runnable
+Extends the Thread class	Implements the Runnable interface
+Simple for beginners	More flexible
+Cannot extend another class	Can still extend another class
+Thread object directly represents the task and thread	Task is given to a Thread object
+class A extends Thread	class A implements Runnable
+Easy way to explain to students 🧠
+Method 1:
+class MyThread extends Thread
+
+👉 "My class becomes a type of Thread."
+
+Method 2:
+class MyThread implements Runnable
+
+👉 "My class provides a task (run()) that a Thread can execute."
+
+Most Important Difference
+extends Thread
+MyThread t = new MyThread();
+t.start();
+implements Runnable
+MyThread obj = new MyThread();
+
+Thread t = new Thread(obj);
+
+t.start();
+Simple memory trick:
+extends Thread
+      ↓
+Directly create a Thread
+
+implements Runnable
+      ↓
+Create a Task → Give it to Thread → Start Thread
+
+For your Multithreading class, teach extends Thread first, because students understand it easily. Then teach implements Runnable as the second method.
+
+wts the difference
+
+The difference between extends Thread and implements Runnable is mainly what your class becomes.
+
+1. extends Thread
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Running");
+    }
+}
+
+Your class inherits the Thread class.
+
+Usage:
+
+MyThread t = new MyThread();
+t.start();
+Meaning:
+MyThread IS A Thread
+2. implements Runnable
+class MyTask implements Runnable {
+    public void run() {
+        System.out.println("Running");
+    }
+}
+
+Your class is not itself a Thread. It represents a task that can be run by a Thread.
+
+Usage:
+
+MyTask task = new MyTask();
+
+Thread t = new Thread(task);
+
+t.start();
+Meaning:
+MyTask = Task
+Thread = Executes the task
+Main Difference 🧠
+extends Thread	implements Runnable
+Class becomes a Thread	Class provides a task
+Extends a class	Implements an interface
+MyThread t = new MyThread()	Create task + Thread separately
+Cannot extend another class	Can still extend another class
+Easier for beginners	More flexible and generally preferred
+Real-life example 🚗
+extends Thread
+
+You are saying:
+
+"I am the worker."
+
+implements Runnable
+
+You are saying:
+
+"This is the work to be done; give it to a worker."
+
+extends Thread:
+
+MyThread
+   ↓
+Does the work directly
+
+
+implements Runnable:
+
+MyTask → Thread
+           ↓
+      Executes the work
+One-line answer for students:
